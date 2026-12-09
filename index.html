@@ -174,27 +174,27 @@ button,input{font:inherit}:focus-visible{outline:3px solid var(--nv);outline-off
  </div></fieldset>
  <fieldset><legend>주거</legend><div class="fg">
   <label>거주 형태<select name="live"><option value="wol">월세</option><option value="jeon">전세</option><option value="parent">부모님 집</option><option value="etc">기숙사·기타</option></select></label>
-  <label data-when="live:wol,jeon">보증금(만원)<input type="number" name="deposit" min="0" inputmode="numeric"></label>
-  <label data-when="live:wol,etc">월세(만원)<input type="number" name="rent" min="0" inputmode="numeric"></label>
+  <label data-when="live:wol,jeon">보증금(만원)<input type="text" name="deposit" inputmode="numeric" data-num></label>
+  <label data-when="live:wol,etc">월세(만원)<input type="text" name="rent" inputmode="numeric" data-num></label>
   <label data-when="live:wol,jeon,etc">부모님과 다른 시·군 거주<select name="apart"><option value="y">예</option><option value="n">아니오(같은 시·군)</option></select></label>
  </div></fieldset>
  <fieldset><legend>학업·근로</legend><div class="fg">
   <label>학적<select name="school"><option value="enrolled">대학 재학</option><option value="leave">휴학</option><option value="grad-soon">졸업예정</option><option value="grad">졸업</option><option value="none">해당 없음</option></select></label>
   <label data-when="school:enrolled,leave,grad-soon">학년<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
   <label>근로 상태<select name="job"><option value="part">아르바이트·단기(주 30시간 이하)</option><option value="full">정규·상용 근로</option><option value="none">미취업</option></select></label>
-  <label data-when="job:part,full">월평균 세전 소득(원)<input type="number" name="inc" min="0" inputmode="numeric" placeholder="예: 1100000"><span class="hint">급여명세서 총지급액 평균</span></label>
-  <label data-when="job:part,full">그중 비과세(식대 등, 원)<input type="number" name="nontax" min="0" inputmode="numeric" placeholder="0"></label>
+  <label data-when="job:part,full">월평균 세전 소득(원)<input type="text" name="inc" inputmode="numeric" data-num placeholder="예: 1,100,000"><span class="hint">급여명세서 총지급액 평균</span></label>
+  <label data-when="job:part,full">그중 비과세(식대 등, 원)<input type="text" name="nontax" inputmode="numeric" data-num placeholder="0"></label>
  </div></fieldset>
  <fieldset><legend>가구·부모님</legend><div class="fg">
   <label>내 가구원 수(주민등록상, 본인 포함)<input type="number" name="hh" min="1" max="6" value="1"></label>
   <label>부모님 가구원 수(원가구, 본인 포함)<input type="number" name="phh" min="1" max="6" value="3"></label>
-  <label>부모님 합산 월소득(세전, 원)<input type="number" name="pinc" min="0" inputmode="numeric"><span class="hint">모르면 비워둔다</span></label>
+  <label>부모님 합산 월소득(세전, 원)<input type="text" name="pinc" inputmode="numeric" data-num><span class="hint">모르면 비워둔다</span></label>
   <label>가구 복지 자격<select name="welfare"><option value="none">해당 없음</option><option value="near">차상위계층</option><option value="basic">기초생활수급(주거급여 포함)</option></select></label>
   <label data-when="school:enrolled,leave,grad-soon">학자금 지원구간<select name="band"><option value="">모름</option><option value="0">기초·차상위</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><span class="hint">2027년부터 1~3→가, 4~6→나, 7~8→다, 9→라, 10→마</span></label>
  </div></fieldset>
  <fieldset><legend>재산</legend><div class="fg">
-  <label>본인 금융자산(예금 등, 만원)<input type="number" name="asset" min="0" inputmode="numeric"></label>
-  <label>자동차가액(만원)<input type="number" name="car" min="0" inputmode="numeric" value="0"></label>
+  <label>본인 금융자산(예금 등, 만원)<input type="text" name="asset" inputmode="numeric" data-num></label>
+  <label>자동차가액(만원)<input type="text" name="car" inputmode="numeric" data-num value="0"></label>
   <label>주택청약통장<select name="sub"><option value="y">있음</option><option value="n">없음</option></select></label>
  </div></fieldset>
  <fieldset><legend>이미 받았거나 가입한 지원</legend><div class="ck">
@@ -335,7 +335,8 @@ const MEDS=[0,2564238,4199292,5359036,6494738,7556719,8555952];
 const KEY='youthinfo_profile_v1';
 let P=null;
 try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
-const num=v=>{const n=Number(v);return isFinite(n)&&n>=0?n:0};
+const num=v=>{const n=Number(String(v??'').replace(/[^\d.]/g,''));return isFinite(n)&&n>=0?n:0};
+const fmtN=v=>{const d=String(v??'').replace(/[^\d]/g,'');return d?Number(d).toLocaleString('ko-KR'):''};
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
 function calc(p){
  const b=parse(p.birth);let age=null;
@@ -435,10 +436,11 @@ function judge(name){
  return null;
 }
 const fm=document.getElementById('fm'),res=document.getElementById('res'),msg=document.getElementById('msg');
-const fillForm=p=>{if(!p)return;for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=(p.got||[]).includes(el.value);else if(p[el.name]!=null)el.value=p[el.name]}};
+const fillForm=p=>{if(!p)return;for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=(p.got||[]).includes(el.value);else if(p[el.name]!=null)el.value=el.hasAttribute('data-num')?fmtN(p[el.name]):p[el.name]}};
 const sync=()=>{fm.querySelectorAll('[data-when]').forEach(l=>{const [k,v]=l.dataset.when.split(':');l.hidden=!v.split(',').includes(fm.elements[k].value)})};
 fm.addEventListener('change',sync);
-const readForm=()=>{const p={got:[]};for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.checked)p.got.push(el.value)}else p[el.name]=el.closest('[data-when]')?.hidden?'':el.value.trim()}if(p.gu2)p.gu=p.gu2;return p};
+fm.addEventListener('input',e=>{const el=e.target;if(!el.hasAttribute('data-num'))return;const end=el.value.length-el.selectionStart;el.value=fmtN(el.value);const p=Math.max(0,el.value.length-end);el.setSelectionRange(p,p)});
+const readForm=()=>{const p={got:[]};for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.checked)p.got.push(el.value)}else{const v=el.closest('[data-when]')?.hidden?'':el.value.trim();p[el.name]=el.hasAttribute('data-num')?v.replace(/[^\d]/g,''):v}}if(p.gu2)p.gu=p.gu2;return p};
 function drawRes(){
  if(!P){res.hidden=true;fm.hidden=false;return}
  const c=calc(P);fm.hidden=true;res.hidden=false;
