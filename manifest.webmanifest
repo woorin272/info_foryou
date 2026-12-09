@@ -1,0 +1,26 @@
+{
+ "name": "청년 지원 정보.ZIP",
+ "short_name": "청년지원.ZIP",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#f4f7ec",
+ "theme_color": "#a6cf7e",
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

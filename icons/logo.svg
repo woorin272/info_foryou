@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><pattern id="d" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+<circle cx="9" cy="9" r="5" fill="#c7e9b4"/><circle cx="27" cy="27" r="5" fill="#c7e9b4"/></pattern>
+<radialGradient id="g" cx="70%" cy="30%" r="80%"><stop offset="0" stop-color="#eefbe6"/><stop offset="1" stop-color="#dcf2cf"/></radialGradient></defs>
+<rect width="512" height="512" rx="0" fill="url(#g)"/><rect width="512" height="512" fill="url(#d)" opacity=".8"/>
+<ellipse cx="256" cy="420" rx="110" ry="88" fill="#fff" stroke="#4e6b45" stroke-width="9" stroke-linejoin="round"/>
+<g transform="rotate(-10 200 150)"><ellipse cx="200" cy="150" rx="36" ry="100" fill="#fff" stroke="#4e6b45" stroke-width="9" stroke-linejoin="round"/><ellipse cx="200" cy="160" rx="15" ry="66" fill="#f6c4cf"/></g>
+<g transform="rotate(10 312 150)"><ellipse cx="312" cy="150" rx="36" ry="100" fill="#fff" stroke="#4e6b45" stroke-width="9" stroke-linejoin="round"/><ellipse cx="312" cy="160" rx="15" ry="66" fill="#f6c4cf"/></g>
+<ellipse cx="256" cy="282" rx="122" ry="104" fill="#fff" stroke="#4e6b45" stroke-width="9" stroke-linejoin="round"/>
+<clipPath id="band"><rect x="0" y="150" width="512" height="90"/></clipPath>
+<g clip-path="url(#band)" fill="#fff">
+<ellipse cx="200" cy="150" rx="31" ry="95" transform="rotate(-10 200 150)"/>
+<ellipse cx="312" cy="150" rx="31" ry="95" transform="rotate(10 312 150)"/>
+</g>
+<g fill="#f6c4cf"><ellipse cx="200" cy="160" rx="15" ry="66" transform="rotate(-10 200 150)"/><ellipse cx="312" cy="160" rx="15" ry="66" transform="rotate(10 312 150)"/></g>
+<circle cx="214" cy="262" r="11" fill="#3a4636"/><circle cx="298" cy="262" r="11" fill="#3a4636"/>
+<path d="M246 292 h20 l-10 10z" fill="#e89aab" stroke="#e89aab" stroke-width="4" stroke-linejoin="round"/>
+<g transform="rotate(-8 266.0 371.0)"><path d="M196 312 H308 L336 340 V430 H196 Z" fill="#fff" stroke="#4e6b45" stroke-width="9" stroke-linejoin="round"/><path d="M308 312 V340 H336" fill="none" stroke="#4e6b45" stroke-width="7" stroke-linejoin="round"/><line x1="218" y1="352" x2="296" y2="352" stroke="#7fbf5e" stroke-width="8" stroke-linecap="round"/><line x1="218" y1="376" x2="314" y2="376" stroke="#7fbf5e" stroke-width="8" stroke-linecap="round"/><line x1="218" y1="400" x2="314" y2="400" stroke="#7fbf5e" stroke-width="8" stroke-linecap="round"/></g>
+</svg>
