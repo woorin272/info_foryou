@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광진 청년 혜택 브리핑</title>
+<meta name="claude:search" content="서울에 혼자 사는 청년을 위한 주거·금융·장학·취업·대외활동 지원정보 모음 사이트. 홈에서 긴급 마감, 새로 올라온 공고, 마감·접수 일정을 보고, 상단 분야 바에서 분야별 지원 모음 페이지로 이동한다. 옅은 하늘색 바탕에 크림·더스티 블루 띠와 둥근 카드로 꾸민 친환경 쇼핑몰풍 정책 정보 허브, 청년정책 캘린더.">
+<style>
+@font-face{font-family:'Arita Dotum';src:url(fonts/arita-thin.woff2) format('woff2');font-weight:100 250;font-display:swap}
+@font-face{font-family:'Arita Dotum';src:url(fonts/arita-light.woff2) format('woff2');font-weight:300 399;font-display:swap}
+@font-face{font-family:'Arita Dotum';src:url(fonts/arita-medium.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Arita Dotum';src:url(fonts/arita-semibold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Arita Dotum';src:url(fonts/arita-bold.woff2) format('woff2');font-weight:700 900;font-display:swap}
+/* VOICE: 조용하고 정돈된 라이프스타일 숍처럼. 큰 여백, 얇은 글씨, 둥근 카드.
+   IDEA: 청년 혜택을 '매일 새 상품이 들어오는 셀렉트숍'처럼 진열한 사이트.
+   PICTURE: 홈 첫 화면 = 크림 띠 위 큰 긴급 카드(마감 D-day 대형 숫자) + 새로 올라온 공고 캐러셀.
+   COLOUR/TYPE: 하늘 바탕 #eef6fb, 크림 #f8f5ec, 더스티블루 #dbe7ef, 네이비 #24435a, 긴급 #c8382c / 밤 #0f1b24. 아리따 돋움(Thin~Bold), 제목은 가는 굵기.
+   LAYOUT: 공지 바 → 로고 → 분야 바(해시 페이지) → 홈 3섹션 / 분야 페이지 → 사이트 링크 푸터. */
+:root{color-scheme:light dark;--bg:light-dark(#eef6fb,#0f1b24);--cr:light-dark(#f8f5ec,#16232c);--du:light-dark(#dbe7ef,#1b2e3a);--card:light-dark(#fff,#1a2a35);--ink:light-dark(#1d2a33,#e7eef2);--mut:light-dark(#62727e,#9fb1bd);--nv:light-dark(#24435a,#9cc4de);--ln:light-dark(#cddbe5,#2c4150);--red:light-dark(#c8382c,#ff8a7d);--ok:light-dark(#2f7a55,#7fd3a6);--chk:light-dark(#9a6a12,#efbf6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Arita Dotum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance;margin:0;letter-spacing:-.01em}
+a{color:var(--nv)}.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.sec{padding:clamp(40px,6vw,80px) 0}.sh{text-align:center;font-size:clamp(26px,3vw,34px);font-weight:400;margin-bottom:8px}
+.sub{text-align:center;color:var(--mut);margin:0 0 28px;font-size:15px}
+.no{font-size:13px;color:var(--mut);letter-spacing:.04em}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--nv);outline-offset:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;background:var(--du);margin-right:6px}
+.pill.ok{color:var(--ok)}.pill.chk{color:var(--chk)}.pill.no{color:var(--mut)}.pill.new{background:var(--nv);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+
+<style>
+.ann{background:var(--nv);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+.ann b{font-weight:700}
+.logo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.logo a{text-decoration:none;color:var(--ink)}
+.logo .mk{font-size:clamp(20px,2.4vw,26px);font-weight:300;letter-spacing:.02em}.logo .mk b{font-weight:700}
+.logo .up{font-size:13px;color:var(--mut);text-align:right}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}.bar nav::-webkit-scrollbar{display:none}
+.bar a{flex:none;display:flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-size:14px}
+.bar a:hover{background:var(--du)}.bar a[aria-current=page]{background:var(--nv);color:var(--bg);font-weight:700}.bar a[aria-current=page]:hover{background:var(--nv)}
+</style>
+<div class="ann" id="ann">마감 임박 -건</div>
+<header class="wrap logo"><a href="#home" class="mk"><b>청년 지원 정보</b>.ZIP</a><div class="up"><span id="today">-</span><br>마지막 갱신 <span id="lastRun">불러오는 중</span></div></header>
+<div class="bar"><nav class="wrap" id="nav" aria-label="분야별 정리"></nav></div>
+
+<main id="home">
+<style>
+.hero{background:var(--cr)}
+.urg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:780px){.urg{grid-template-columns:minmax(0,1fr)}}
+.urg .lab{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:99px}
+.urg h1{font-size:clamp(30px,4.4vw,48px);font-weight:400;margin:16px 0 12px}
+.urg p{color:var(--mut);margin:0}
+.ucard{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);border:2px solid var(--red)}
+.ucard .big{font-size:clamp(56px,8vw,92px);font-weight:200;line-height:1;color:var(--red);letter-spacing:-.03em}
+.ucard .big small{font-size:18px;font-weight:500;margin-left:8px;color:var(--ink);letter-spacing:0}
+.ucard h3{font-size:20px;margin:10px 0 4px}.ucard .s{font-size:14px;color:var(--mut)}
+.ucard ul{list-style:none;padding:0;margin:18px 0 0}.ucard li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}
+.ucard li b{color:var(--red);min-width:48px}
+</style>
+<section class="sec hero"><div class="wrap urg">
+  <div><span class="lab">긴급</span><h1 id="uh">다음 주 임대주택 2건 접수, 1월 7일엔 국가장학금 마감</h1><p id="us">7일 안에 마감 -건 · 30일 안에 마감 -건</p></div>
+  <div class="ucard" id="uc"></div>
+</div></section>
+
+<style>
+.car{position:relative}
+.trk{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,82%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
+.it{scroll-snap-align:start;background:var(--card);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.it .tag{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.it b{font-size:17px;font-weight:600;line-height:1.4}
+.it p{margin:0;font-size:14px;color:var(--mut);flex:1}.it .w{font-size:14px;font-weight:600}
+.it a{font-size:14px}
+.arw{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.arw button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.empty{background:var(--card);border-radius:20px;padding:28px;color:var(--mut);text-align:center}
+</style>
+<section class="sec"><div class="wrap">
+  <h2 class="sh">새로 올라온 공고</h2><p class="sub" id="fn">불러오는 중…</p>
+  <div class="car"><div class="trk" id="feed" tabindex="0" aria-label="새로 올라온 공고 목록"></div>
+  <div class="arw"><button type="button" id="pv" aria-label="이전">←</button><button type="button" id="nx" aria-label="다음">→</button></div></div>
+</div></section>
+
+<style>
+.cal{background:var(--du)}
+.dl{list-style:none;margin:0 auto;padding:0;max-width:900px}
+.dl li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;margin-bottom:10px}
+@media(max-width:600px){.dl li{grid-template-columns:84px minmax(0,1fr)}.dl .dn{grid-column:2}}
+.dd{font-size:30px;font-weight:300;line-height:1;white-space:nowrap}
+.dl b{display:block;font-weight:600;line-height:1.4}.dl .s{font-size:14px;color:var(--mut)}
+.dn{font-size:14px;font-weight:700;color:var(--red);white-space:nowrap}.dn.far{color:var(--mut)}
+</style>
+<section class="sec cal"><div class="wrap">
+  <h2 class="sh">마감 및 접수 일정</h2><p class="sub">달력에 적어둘 날짜</p>
+  <ul class="dl" id="dl"></ul>
+</div></section>
+</main>
+
+<main id="cat" hidden>
+<style>
+.sec.ch{background:var(--cr);text-align:center;padding:18px 0 16px}
+.ch h1{font-size:clamp(22px,2.6vw,28px);font-weight:500;margin:2px 0 4px}
+.ch p{color:var(--mut);max-width:60ch;margin:0 auto;font-size:14px}
+.tg{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.tg button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--nv);color:var(--bg);border-color:var(--nv)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:20px;font-weight:600}
+.card dl{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;font-size:14px;margin:8px 0}
+.card dt{color:var(--mut)}.card dd{margin:0}
+.card .why{font-size:14px;background:var(--bg);border-radius:12px;padding:10px 12px;flex:1}
+.card a{font-size:14px;font-weight:600;margin-top:6px}
+.tips{background:var(--card);border-radius:22px;padding:24px 28px;margin-top:28px}
+.tips h2{font-size:22px;margin-bottom:8px}.tips ul{margin:0;padding-left:18px}.tips li{margin:6px 0}
+</style>
+<section class="sec ch"><div class="wrap"><span class="no" id="cn">[01]</span><h1 id="ct">-</h1><p id="cd"></p>
+  <div class="tg"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="ok" aria-pressed="false">해당 가능만</button></div></div></section>
+<section class="sec"><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <div id="cfeed"></div>
+  <div id="ctips"></div>
+</div></section>
+</main>
+
+<main id="inc" hidden>
+<style>
+.fm{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px);max-width:900px;margin:0 auto}
+.fm fieldset{border:0;padding:0;margin:0 0 26px}.fm legend{font-size:18px;font-weight:600;margin-bottom:12px;padding:0}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px 18px}
+.fm label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut)}
+.fm input,.fm select{min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--ink)}
+.fm .hint{font-size:12px}
+.ck{display:flex;flex-wrap:wrap;gap:8px}.ck label{flex-direction:row;align-items:center;gap:8px;background:var(--bg);border-radius:99px;padding:8px 14px;color:var(--ink);min-height:44px}
+.ck input{min-height:0;width:18px;height:18px}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--nv);background:var(--nv);color:var(--bg);cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--nv)}
+.priv{font-size:13px;color:var(--mut);background:var(--bg);border-radius:12px;padding:10px 14px;margin-bottom:22px}
+.res{max-width:900px;margin:0 auto;display:grid;gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.tile{background:var(--card);border-radius:18px;padding:16px 18px}.tile b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:300;line-height:1.1}.tile span{font-size:13px;color:var(--mut)}
+.ib{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.ib h2,.jd h2{font-size:22px;margin-bottom:6px}
+.ib .big{font-size:clamp(40px,5.4vw,58px);font-weight:200;line-height:1.05;margin:6px 0}
+.mb{position:relative;height:28px;background:var(--bg);border-radius:99px;margin:52px 0 8px}
+.me{position:absolute;top:-30px;bottom:-4px;width:3px;background:var(--red)}
+.me i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:13px;font-weight:700;font-style:normal;color:var(--red);white-space:nowrap;padding-bottom:4px}
+.fill{position:absolute;top:0;bottom:0;left:0;background:var(--du);border-radius:99px}
+.tk{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.35}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.th{list-style:none;padding:0;margin:18px 0 0;font-size:14px}
+.th li{display:grid;grid-template-columns:48px 104px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--ln)}
+.th .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.th .p{font-weight:700}
+.th li.under .p{color:var(--ok)}.th li.over .p{color:var(--mut)}
+.stk{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:12px 0 6px;background:var(--bg)}
+.stk i{display:block}.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut)}.lg b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.jd{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,34px)}
+.jl{list-style:none;padding:0;margin:8px 0 0}.jl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--ln);font-size:14px}
+.jl li .pill{justify-self:start;align-self:start}.jl li b{font-weight:600;display:block;font-size:15px}.jl li span.r{color:var(--mut)}
+.fine{font-size:13px;color:var(--mut);margin:12px 0 0}
+</style>
+<section class="sec ch"><div class="wrap"><span class="no">[10]</span><h1>내 정보</h1><p>혜택 신청에 쓰이는 정보를 입력하면 소득 위치와 맞춤 해당 여부를 보여준다.</p></div></section>
+<section class="sec"><div class="wrap">
+<form class="fm" id="fm" autocomplete="off">
+ <p class="priv">입력한 정보는 서버로 보내지 않고 지금 쓰는 이 브라우저에만 저장된다. 다른 기기나 다른 사람에게는 보이지 않는다. 공용 PC라면 다 본 뒤 '정보 지우기'를 누른다.</p>
+ <fieldset><legend>기본 정보</legend><div class="fg">
+  <label>생년월일<input type="date" name="birth" required></label>
+  <label>거주지(시)<select name="city"><option value="서울">서울특별시</option><option value="경기·인천">경기·인천</option><option value="기타">그 외 지역</option></select></label>
+  <label>거주 구·군<input name="gu" placeholder="예: 광진구"></label>
+  <label>혼인<select name="married"><option value="n">미혼</option><option value="y">기혼</option></select></label>
+  <label>주택 소유<select name="house"><option value="n">무주택(본인·세대)</option><option value="y">주택 있음</option></select></label>
+ </div></fieldset>
+ <fieldset><legend>주거</legend><div class="fg">
+  <label>거주 형태<select name="live"><option value="wol">월세</option><option value="jeon">전세</option><option value="parent">부모님 집</option><option value="etc">기숙사·기타</option></select></label>
+  <label>보증금(만원)<input type="number" name="deposit" min="0" inputmode="numeric"></label>
+  <label>월세(만원)<input type="number" name="rent" min="0" inputmode="numeric"></label>
+  <label>부모님과 다른 시·군 거주<select name="apart"><option value="y">예</option><option value="n">아니오(같은 시·군)</option></select></label>
+ </div></fieldset>
+ <fieldset><legend>학업·근로</legend><div class="fg">
+  <label>학적<select name="school"><option value="enrolled">대학 재학</option><option value="leave">휴학</option><option value="grad-soon">졸업예정</option><option value="grad">졸업</option><option value="none">해당 없음</option></select></label>
+  <label>학년<select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <label>근로 상태<select name="job"><option value="part">아르바이트·단기(주 30시간 이하)</option><option value="full">정규·상용 근로</option><option value="none">미취업</option></select></label>
+  <label>월평균 세전 소득(원)<input type="number" name="inc" min="0" inputmode="numeric" placeholder="예: 1100000"><span class="hint">급여명세서 총지급액 평균</span></label>
+  <label>그중 비과세(식대 등, 원)<input type="number" name="nontax" min="0" inputmode="numeric" placeholder="0"></label>
+ </div></fieldset>
+ <fieldset><legend>가구·부모님</legend><div class="fg">
+  <label>내 가구원 수(주민등록상, 본인 포함)<input type="number" name="hh" min="1" max="6" value="1"></label>
+  <label>부모님 가구원 수(원가구, 본인 포함)<input type="number" name="phh" min="1" max="6" value="3"></label>
+  <label>부모님 합산 월소득(세전, 원)<input type="number" name="pinc" min="0" inputmode="numeric"><span class="hint">모르면 비워둔다</span></label>
+  <label>가구 복지 자격<select name="welfare"><option value="none">해당 없음</option><option value="near">차상위계층</option><option value="basic">기초생활수급(주거급여 포함)</option></select></label>
+  <label>학자금 지원구간<select name="band"><option value="">모름</option><option value="0">기초·차상위</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><span class="hint">2027년부터 1~3→가, 4~6→나, 7~8→다, 9→라, 10→마</span></label>
+ </div></fieldset>
+ <fieldset><legend>재산</legend><div class="fg">
+  <label>본인 금융자산(예금 등, 만원)<input type="number" name="asset" min="0" inputmode="numeric"></label>
+  <label>자동차가액(만원)<input type="number" name="car" min="0" inputmode="numeric" value="0"></label>
+  <label>주택청약통장<select name="sub"><option value="y">있음</option><option value="n">없음</option></select></label>
+ </div></fieldset>
+ <fieldset><legend>이미 받았거나 가입한 지원</legend><div class="ck">
+  <label><input type="checkbox" name="got" value="sudang">서울 청년수당</label>
+  <label><input type="checkbox" name="got" value="molit">국토부 청년월세</label>
+  <label><input type="checkbox" name="got" value="seoulrent">서울시 청년월세</label>
+  <label><input type="checkbox" name="got" value="double">희망두배 청년통장</label>
+  <label><input type="checkbox" name="got" value="naeil">청년내일저축계좌</label>
+  <label><input type="checkbox" name="got" value="mirae">청년미래적금</label>
+ </div></fieldset>
+ <div class="act"><button class="btn" type="submit">저장하고 결과 보기</button><button class="btn ghost" type="button" id="clr">정보 지우기</button><span class="fine" id="msg" style="margin:0"></span></div>
+</form>
+<div class="res" id="res" hidden></div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--du);padding:48px 0 32px;margin-top:0}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
+@media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr)}}
+.ft h2{font-size:22px;font-weight:400}.ft p{font-size:13px;color:var(--mut)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:6px 18px}
+.links a{display:block;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 0;min-height:44px}
+.links a small{display:block;color:var(--mut);font-size:12px}
+</style>
+<footer><div class="wrap ft">
+  <div><h2>자주 볼 사이트</h2><p>해당 여부 표시는 '내 정보'에 입력한 값과 2026년 기준 중위소득으로 낸 추정이다. 실제 판정은 건강보험료·소득인정액·부모 가구 소득으로 하므로 공고문을 꼭 확인한다.</p></div>
+  <div class="links" id="links"></div>
+</div></footer>
+
+<script>
+{
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const dday=d=>Math.round((d-today)/864e5);
+const dtx=n=>n===0?'오늘 마감':'D-'+n;
+const FIT={ok:['해당 가능','ok'],chk:['확인 필요','chk'],no:['현재 해당 없음','no']};
+const fp=f=>{const x=FIT[f]||FIT.chk;return `<span class="pill ${x[1]}">${x[0]}</span>`};
+document.getElementById('today').textContent=`${today.getMonth()+1}월 ${today.getDate()}일 ${'일월화수목금토'[today.getDay()]}요일`;
+const DL=[
+ {d:'2026-12-16',t:'LH 26년 4차 청년 매입임대 예비입주자',s:'12/14(월)~16(수) 16시 · LH청약플러스 · 광진구 포함, 시세 40~50%',f:'ok'},
+ {d:'2026-12-16',t:'SH 보증금지원형 장기안심주택(2차)',s:'12/14~16 17시 · 보증금 최대 7천만원 최장 10년 무이자 · 청년 3,000호',f:'chk'},
+ {d:'2026-12-31',t:'LH 청년 전세임대 1순위 수시모집 마감',s:'수도권 지원한도 1.2억 · 1순위(수급·차상위 가구 등)만',f:'chk'},
+ {d:'2027-01-07',t:'2027-1학기 국가장학금 1차 신청 마감',s:'18시 · 부모님 정보제공 동의는 1/14 18시까지',f:'ok'},
+ {d:'2027-01-14',t:'국가장학금 가구원 동의·서류 마감',s:'동의 안 하면 지원구간 산정 불가',f:'ok'},
+ {d:'2027-01-11',t:'서울영커리언스 인턴십 1학기 청년 모집(예정)',s:'1월 초 300명 선발 예정 · 3월부터 최대 6개월 유급 인턴',f:'ok',est:1},
+];
+
+const L={bok:'https://www.bokjiro.go.kr',sh:'https://housing.seoul.go.kr',lh:'https://apply.lh.or.kr',ish:'https://www.i-sh.co.kr',my:'https://www.myhome.go.kr',ys:'https://youth.seoul.go.kr',ks:'https://www.kosaf.go.kr',w24:'https://www.work24.go.kr',acc:'https://account.welfare.seoul.kr',job:'https://job.seoul.go.kr',kinfa:'https://www.kinfa.or.kr',kp:'https://korea-pass.kr',yc:'https://www.youthcenter.go.kr',lk:'https://linkareer.com',cp:'https://www.campuspick.com',afy:'https://www.allforyoung.com',sesac:'https://sesac.seoul.kr'};
+const D=[
+ ['주거비','국토부 청년월세 지원','월 최대 20만원 × 최대 24개월(생애 1회)','2026 접수 5/29 마감 · 2027년 봄 재공고 예상(계속사업)','ok','본인 소득 중위 60%(153.9만원) 이하, 원가구 100% 이하 조건. ‘내 정보’를 입력하면 해당 여부를 따로 판정해준다. 2026년부터 청약통장 요건 폐지.',L.bok],
+ ['주거비','서울시 청년월세지원','월 최대 20만원 × 12개월','2026 접수 5/6~5/19 마감 · 2027년 4~5월 예상','chk','가구 중위소득 48% 초과~150% 이하가 조건이다. 소득이 48% 이하로 잡히면 오히려 제외되고, 그 구간은 국토부 사업이 맞다. 두 사업 중복 수혜 불가.',L.sh],
+ ['주거비','청년 주거급여 분리지급','서울 1인 기준임대료 최대 36.9만원/월','상시(주민센터·복지로)','chk','만 30세 미만 미혼 청년은 부모 가구에 포함해 본다. 부모님 가구가 주거급여 수급 중이고 다른 시·군에 산다면 내 월세를 따로 받을 수 있다. 부모님 수급 여부부터 확인.',L.bok],
+ ['주거비','서울 청년 임차보증금 이자지원','전월세 보증금 대출이자 지원','상시(서울주거포털)','ok','2026.6.5부터 연소득 기준이 5,000만원 이하로 완화됐다. 보증금을 대출로 마련해 이사할 때 쓸 수 있다.',L.sh],
+ ['임대주택','LH 청년 매입임대주택','시세 40~50%, 보증금 100~200만원','26년 4차 예비입주자 12/14~16','ok','본인 무주택·미혼 청년. 2순위(본인+부모 소득 도시근로자 100% 이하)나 3순위로 신청 가능성이 크다. 최장 10년 거주.',L.lh],
+ ['임대주택','SH 청년 매입임대 · 기숙사형 청년주택','시세 대비 저렴, 서울 전역','2026 1차 7월 접수 마감 · 2027 1차 상반기 예상','ok','LH와 별도 공고라 둘 다 노릴 수 있다. 매입임대와 기숙사형은 중복 신청 가능(당첨 시 한 곳만 입주).',L.ish],
+ ['임대주택','행복주택(SH·LH)','시세 60~80% 수준','SH 2026 2차 9월 마감 · 다음 차수 공고 대기','ok','청년 계층(19~39세 무주택)으로 신청. 같은 시기 다른 공고와 중복 신청하면 전부 무효라 하나를 골라야 한다.',L.ish],
+ ['임대주택','청년안심주택(역세권 청년주택)','공공임대분은 시세 30~50%','2026 2차 7/31 공고 마감 · 2027 1차 예상','ok','2026년 1차 신규 단지에 광진구 ‘리마크빌 구의’가 포함됐다. 재공급 물량이 자주 나오니 공고를 계속 본다.',L.ish],
+ ['임대주택','SH 보증금지원형 장기안심주택','보증금 최대 7천만원 무이자(최장 10년)','2026 2차 12/14~16','chk','직접 구한 집의 보증금 일부를 무이자로 지원받는 방식. 지금 월세 집을 전세로 바꾸거나 이사를 계획할 때만 의미가 있다.',L.ish],
+ ['임대주택','LH 청년 전세임대','수도권 1.2억 한도, 저리 재임대','1순위 수시모집 12/31까지','chk','이번 수시모집은 1순위(수급·차상위·한부모 가구 등)만 받는다. 부모님 가구가 차상위 이하면 해당될 수 있다. 2·3순위는 별도 공고.',L.lh],
+ ['자산·금융','청년내일저축계좌','월 10만원 저축 → 정부 월 30만원 매칭, 3년 1,440만원','2026 5/4~5/20 마감 · 2027년 5월경 예상','chk','가구 소득인정액 중위 50%(128.2만원) 이하 근로 청년. 가구 범위·재산 환산에 따라 결과가 갈린다. 희망두배 청년통장과 중복 불가.',L.bok],
+ ['자산·금융','서울시 희망두배 청년통장','월 15만원 → 서울시 1:1 매칭, 3년 1,080만원','2026 6/8~6/19 마감 · 2027년 6월경 예상','ok','서울 거주 18~34세 근로 청년, 본인 세전 월 255만원 이하, 부모 소득 연 1억 미만. 아르바이트 소득도 인정된다.',L.acc],
+ ['자산·금융','청년미래적금','월 최대 50만원, 3년 만기 + 정부기여금·비과세','2026 첫 모집 6/22~7/3 마감 · 다음 모집 공고 확인','ok','만 19~34세, 개인소득 연 7,500만원 이하, 가구 중위 200% 이하. 소득이 낮을수록 우대형 기여금이 크다.',L.kinfa],
+ ['자산·금융','서울 학자금대출 이자 지원','학자금 대출 이자 지원','매년 2월 접수','chk','한국장학재단 학자금 대출이 있을 때만 해당. 없으면 넘어가도 된다.',L.ys],
+ ['학업·장학','국가장학금 Ⅰ유형(2027-1학기)','‘가’ 구간(현 1~3구간) 연 최대 600만원','1차 신청 ~2027.1.7 18시','ok','2027년부터 1~3구간은 ‘가’ 구간으로 묶인다. 재학생은 1차 신청이 원칙이고, 놓치면 재학 중 2회만 2차 구제된다.',L.ks],
+ ['학업·장학','국가근로장학금','교내 시급 10,320원 · 교외 12,790원(2026)','학기별 신청(국가장학금 1차 신청 필요)','ok','지원구간 9구간 이하 대상. 일반 아르바이트보다 시급이 높고 공부와 병행하기 쉽다.',L.ks],
+ ['취업·인턴','서울영커리언스 인턴십','최대 6개월 유급 인턴(2027 서울형 생활임금 기준)','2027-1학기 청년 모집 1월 초 예정','ok','대학 재학생 대상 직무실습. 2027년부터 1,000명으로 확대, 근로계약·4대보험 의무화. FP&A·PM 같은 직무 탐색에 좋다.',L.ys],
+ ['취업·인턴','서울형 청년인턴 직무캠프','직무교육 90시간 + 기업 인턴','2026 3/27~4/7 · 2027년 3월 예상','chk','만 18~34세 미취업 서울 청년. 경영사무·마케팅·국제협력·AI 분야. 재학·알바 중이면 미취업 요건 확인.',L.job],
+ ['취업·인턴','국민내일배움카드','5년간 300~500만원 훈련비','상시(고용24)','chk','졸업까지 2년 이내(4년제 보통 3학년)부터 발급. 회계·엑셀·데이터 과정 수강에 쓸 수 있다.',L.w24],
+ ['취업·인턴','서울 청년수당','월 50만원 × 최대 6개월','2026 3월·5월 모집 · 2027년 3월 예상','no','최종학력 졸업자인 미취업 청년만 가능. 졸업 후에 다시 본다.',L.ys],
+ ['진로·자기계발','청년취업사관학교(SeSAC)','무료 IT·AI·데이터 교육','과정별 상시 모집','ok','서울 거주 청년 대상 무료 교육. 재무분석·데이터 과정은 FP&A 준비에도 도움된다.',L.sesac],
+ ['진로·자기계발','서울청년센터 광진 · 광진 청년아지트','진로·노무 상담, 스터디룸·공유주방','상시 프로그램','ok','광진구 청년 거점. 진로 상담과 소모임, 스터디 공간을 무료로 쓸 수 있다.',L.ys],
+ ['진로·자기계발','청년인생설계학교','진로 탐색 코스','차수별 모집(2026 스타터코스 11월 마감)','ok','CPA·FP&A 같은 진로 방향을 구조적으로 정리할 때 좋다.',L.ys],
+ ['대외활동','서울청년센터 광진 서포터즈','활동비·수료증','연 1회 모집(2026 모집 완료)','ok','광진구 청년정책 홍보 콘텐츠 제작. 집 근처라 부담이 적다.',L.lk],
+ ['대외활동','기업·기관 서포터즈 · 공모전','활동비, 상금, 수료증','상시','ok','링커리어·캠퍼스픽·요즘것들에서 ‘금융’, ‘회계’, ‘서포터즈’로 검색해 알림 설정. 새 소식란에도 매일 추려 올린다.',L.lk],
+ ['생활·문화','기후동행패스(모두의카드·K-패스)','청년 대중교통비 30% 환급 등','상시','ok','2026.9.1부터 기후동행카드가 K-패스 연계 ‘기후동행패스’로 바뀌었다. 서울 거주 인증하면 39세까지 청년 혜택.',L.kp],
+ ['생활·문화','서울청년문화패스','공연·전시 관람비 최대 20만원','2026 모집 11월 종료 · 2027 조기모집 12월 말 예상','chk','2026년은 21~23세(2003~2005년생)가 대상이었다. 2027년 연령 기준이 같으면 다시 해당될 수 있다.',L.ys],
+];
+
+const LK=[['복지로','청년월세·주거급여·내일저축',L.bok],['서울주거포털','서울시 청년월세·이자지원',L.sh],['SH 인터넷청약','행복주택·청년안심주택',L.ish],['LH청약플러스','매입임대·전세임대',L.lh],['마이홈포털','공공임대 자가진단',L.my],['청년몽땅정보통','서울 청년정책 전체',L.ys],['온통청년','전국 청년정책',L.yc],['한국장학재단','국가장학금·근로장학',L.ks],['고용24','내일배움카드',L.w24],['링커리어','대외활동·인턴',L.lk],['캠퍼스픽','공모전·서포터즈',L.cp],['요즘것들','대외활동 큐레이션',L.afy]];
+document.getElementById('links').innerHTML=LK.map(([n,s,u])=>`<a href="${safe(u)}" target="_blank" rel="noopener">${esc(n)}<small>${esc(s)}</small></a>`).join('');
+
+const CATS=[
+ ['rent','주거비','월세·보증금 이자·주거급여처럼 지금 사는 집의 비용을 줄여주는 지원이다.'],
+ ['house','임대주택','시세보다 싸게 들어갈 수 있는 LH·SH 공공임대와 청년주택이다.'],
+ ['money','자산·금융','저축하면 정부·서울시가 얹어주는 통장과 청년 금융 지원이다.'],
+ ['study','학업·장학','재학 중 매 학기 챙길 장학금과 근로장학이다.'],
+ ['job','취업·인턴','재학생도 지원할 수 있는 유급 인턴과 훈련비 지원이다.'],
+ ['career','진로·자기계발','무료 교육, 상담, 공간 지원이다.'],
+ ['activity','대외활동','서포터즈·공모전처럼 경험과 활동비를 같이 챙길 수 있는 것이다.'],
+ ['life','생활·문화','교통비와 문화생활비를 줄여주는 혜택이다.']];
+const TIPS={study:['2027년 재학하며 챙길 것',['국가장학금은 매 학기 신청한다. 1학기는 1/7까지, 2학기는 보통 5~6월이 1차 신청이다. 지원구간은 교내장학금·근로장학 선발에도 쓰인다.','국가근로장학금은 학기마다 따로 신청한다. 교내 근로는 공강 시간에 할 수 있어 주말 알바와 같이 하기 좋다.','국민내일배움카드는 졸업까지 2년 이내(보통 3학년)부터 발급된다.','서울 청년수당은 졸업자 대상이라 재학 중엔 해당 없다.']]};
+const nav=document.getElementById('nav');
+nav.innerHTML=[['home','홈'],...CATS.map(c=>[c[0],c[1]]),['me','내 정보']].map(([h,n])=>`<a href="#${h}" data-h="${h}">${n}</a>`).join('');
+
+let feedItems=[],filt='all',curCat=null;
+/* 홈 */
+const upcoming=()=>{const seen=new Set();return [...DL,...feedItems.filter(x=>parse(x.end)).map(x=>({d:x.end,t:x.title,s:[x.org,x.period].filter(Boolean).join(' · '),f:x.fit||'chk',nw:1}))].filter(x=>{const d=parse(x.d);if(!d||dday(d)<0||seen.has(x.t))return false;seen.add(x.t);return true}).sort((a,b)=>parse(a.d)-parse(b.d))};
+const drawHome=()=>{
+ const up=upcoming(),real=up.filter(x=>!x.est);
+ const n7=real.filter(x=>dday(parse(x.d))<=7).length,n30=real.filter(x=>dday(parse(x.d))<=30).length;
+ document.getElementById('us').textContent=`7일 안에 마감 ${n7}건 · 30일 안에 마감 ${n30}건`;
+ document.getElementById('ann').innerHTML=`마감 임박 <b>${n7}건</b>`;
+ const f=real[0];
+ if(f&&today>parse('2026-12-16')){const k=dday(parse(f.d));document.getElementById('uh').textContent=`${k===0?'오늘':'D-'+k} ${f.t} 마감`}
+ document.getElementById('uc').innerHTML=f?`<div class="big">${dtx(dday(parse(f.d)))}<small>${parse(f.d).getMonth()+1}월 ${parse(f.d).getDate()}일</small></div><h3>${esc(f.t)}</h3><div class="s">${fp(f.f)}${esc(f.s)}</div><ul>${real.slice(1,4).map(x=>`<li><b>${dtx(dday(parse(x.d)))}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'<p>가까운 마감이 없다.</p>';
+ document.getElementById('dl').innerHTML=up.slice(0,10).map(x=>{const d=parse(x.d),n=dday(d);return `<li><div class="dd">${d.getMonth()+1}.${pad(d.getDate())}</div><div><b>${esc(x.t)}</b><span class="s">${x.nw?'<span class="pill new">새 소식</span>':''}${fp(x.f)}${esc(x.s)}</span></div><div class="dn ${n>14?'far':''}">${dtx(n)}${x.est?' · 예정':''}</div></li>`}).join('')||'<li><div></div><div>다가오는 마감이 없다.</div></li>';
+ const list=feedItems.slice().sort((a,b)=>String(b.added).localeCompare(String(a.added))).slice(0,20);
+ document.getElementById('feed').innerHTML=list.length?list.map(fcard).join(''):'<div class="empty">아직 추가된 소식이 없다. 매일 아침 새 공고가 이곳에 쌓인다.</div>';
+};
+const fcard=x=>{const e=parse(x.end),n=e?dday(e):null;return `<article class="it"><div class="tag">${x.added===ymd(today)?'<span class="pill new">오늘</span>':''}${fp(x.fit)}<span class="no">${esc(x.cat)}</span></div><b>${esc(x.title)}</b><p>${esc(x.note)}</p><div class="w">${esc(x.period||'')}${n!==null?(n>=0?` · D-${n}`:' · 마감'):''}</div>${safe(x.url)?`<a href="${safe(x.url)}" target="_blank" rel="noopener">공고 보기 ↗</a>`:''}</article>`};
+const trk=document.getElementById('feed');
+document.getElementById('pv').addEventListener('click',()=>trk.scrollBy({left:-trk.clientWidth*.8,behavior:'smooth'}));
+document.getElementById('nx').addEventListener('click',()=>trk.scrollBy({left:trk.clientWidth*.8,behavior:'smooth'}));
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight')trk.scrollBy({left:300,behavior:'smooth'});if(e.key==='ArrowLeft')trk.scrollBy({left:-300,behavior:'smooth'})});
+
+/* 분야 페이지 */
+const drawCat=()=>{
+ if(!curCat)return;const [h,name,desc]=curCat,i=CATS.indexOf(curCat);
+ document.getElementById('cn').textContent=`[${pad(i+1)}]`;document.getElementById('ct').textContent=name;document.getElementById('cd').textContent=desc;
+ const r=D.filter(x=>x[0]===name&&(filt==='all'||(judge(x[1])||[x[4]])[0]==='ok'));
+ document.getElementById('grid').innerHTML=r.length?r.map(([c,n,a,w,f0,y,u])=>{const j=judge(n),f=j?j[0]:f0;return `<article class="card">${fp(f)}<h3>${esc(n)}</h3><dl><dt>지원</dt><dd>${esc(a)}</dd><dt>시기</dt><dd>${esc(w)}</dd></dl><div class="why">${esc(y)}</div>${j?`<div class="why" style="flex:0;background:var(--du)">내 정보 기준: ${esc(j[1])}</div>`:''}<a href="${safe(u)}" target="_blank" rel="noopener">공식 사이트 열기 ↗</a></article>`}).join(''):'<div class="empty">조건에 맞는 항목이 없다.</div>';
+ const fs=feedItems.filter(x=>x.cat===name&&(filt==='all'||x.fit==='ok')).sort((a,b)=>String(b.added).localeCompare(String(a.added)));
+ document.getElementById('cfeed').innerHTML=fs.length?`<h2 class="sh" style="margin-top:48px">이 분야 새 공고</h2><p class="sub">${fs.length}건</p><div class="trk">${fs.map(fcard).join('')}</div>`:'';
+ const t=TIPS[h];document.getElementById('ctips').innerHTML=t?`<div class="tips"><h2>${t[0]}</h2><ul>${t[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+};
+document.querySelector('.tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;document.querySelectorAll('.tg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawCat()});
+
+/* 내 정보 */
+const MEDS=[0,2564238,4199292,5359036,6494738,7556719,8555952];
+const KEY='youthinfo_profile_v1';
+let P=null;
+try{P=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){P=null}
+const num=v=>{const n=Number(v);return isFinite(n)&&n>=0?n:0};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+function calc(p){
+ const b=parse(p.birth);let age=null;
+ if(b){age=today.getFullYear()-b.getFullYear();if(today.getMonth()<b.getMonth()||(today.getMonth()===b.getMonth()&&today.getDate()<b.getDate()))age--}
+ const hh=Math.min(6,Math.max(1,num(p.hh)||1)),phh=Math.min(6,Math.max(1,num(p.phh)||1));
+ const inc=num(p.inc),pinc=p.pinc===''||p.pinc==null?null:num(p.pinc);
+ const own=inc/MEDS[1]*100, hhp=inc/MEDS[hh]*100;
+ const orig=pinc===null?null:(pinc+inc)/MEDS[phh]*100;
+ return {age,hh,phh,inc,pinc,own,hhp,orig,got:new Set(p.got||[]),seoul:p.city==='서울',work:p.job!=='none'&&inc>=100000,stu:p.school==='enrolled'||p.school==='grad-soon',band:p.band===''?null:Number(p.band)};
+}
+function judge(name){
+ if(!P)return null;const c=calc(P),a=c.age;if(a===null)return null;
+ const ok=(t)=>['ok',t],no=(t)=>['no',t],ck=(t)=>['chk',t];
+ const nohouse=P.house==='n'&&P.married==='n';
+ switch(name){
+ case '국토부 청년월세 지원':
+  if(a<19||a>34)return no(`만 ${a}세라 나이(19~34세) 밖이다.`);
+  if(c.got.has('molit'))return no('이미 받은 적이 있다(생애 1회).');
+  if(P.live==='parent')return no('부모님과 따로 살아야 한다.');
+  if(c.own>60)return no(`본인 소득이 중위 ${c.own.toFixed(0)}%로 60% 기준을 넘는다.`);
+  if(c.orig===null)return ck(`본인 소득은 중위 ${c.own.toFixed(0)}%로 충족. 부모님 소득을 넣으면 원가구 기준(100%)도 판정한다.`);
+  return c.orig<=100?ok(`본인 ${c.own.toFixed(0)}%(60% 이하), 원가구 ${c.orig.toFixed(0)}%(100% 이하)로 둘 다 충족한다.`):no(`원가구 소득이 중위 ${c.orig.toFixed(0)}%로 100%를 넘는다.`);
+ case '서울시 청년월세지원':
+  if(!c.seoul)return no('서울 거주자만 대상이다.');
+  if(a<19||a>39)return no(`만 ${a}세라 나이(19~39세) 밖이다.`);
+  if(P.live!=='wol')return no('월세 거주자만 대상이다.');
+  if(num(P.deposit)>8000||num(P.rent)>60)return no('보증금 8천만원·월세 60만원 이하여야 한다.');
+  if(c.got.has('molit'))return no('국토부 청년월세와 중복 수혜가 안 된다.');
+  if(c.hhp<=48)return no(`가구 소득이 중위 ${c.hhp.toFixed(0)}%로 48% 이하라 제외된다. 국토부 사업을 본다.`);
+  return c.hhp<=150?ok(`가구 소득 중위 ${c.hhp.toFixed(0)}%로 48% 초과~150% 이하 구간이다.`):no(`가구 소득이 중위 ${c.hhp.toFixed(0)}%로 150%를 넘는다.`);
+ case '청년 주거급여 분리지급':
+  if(P.welfare==='basic'&&a<30&&P.apart==='y'&&P.live==='wol')return ok('부모님 가구가 수급 중이고 다른 시·군에서 월세로 살아 분리지급 대상일 수 있다.');
+  if(P.welfare==='basic')return ck('부모님 가구가 수급 중이다. 다른 시·군 거주·임대차계약 요건을 확인한다.');
+  return no('부모님 가구가 주거급여를 받을 때만 해당한다.');
+ case 'LH 청년 매입임대주택':case 'SH 청년 매입임대 · 기숙사형 청년주택':case '행복주택(SH·LH)':case '청년안심주택(역세권 청년주택)':
+  if(a<19||a>39)return no(`만 ${a}세라 청년(19~39세) 계층 밖이다.`);
+  if(!nohouse)return no('무주택 미혼 청년이어야 한다.');
+  if(P.welfare!=='none')return ok('무주택 미혼 청년이고 수급·차상위 가구라 1순위가 될 수 있다.');
+  return ok('무주택 미혼 청년이라 신청 가능하다. 순위는 소득·자산 기준으로 정해진다.');
+ case 'LH 청년 전세임대':
+  if(!nohouse)return no('무주택 미혼 청년이어야 한다.');
+  return P.welfare!=='none'?ok('수급·차상위 가구라 1순위 수시모집 대상이다.'):no('이번 수시모집은 1순위(수급·차상위 등)만 받는다. 2·3순위 공고를 기다린다.');
+ case '청년내일저축계좌':
+  if(a<15||a>39)return no(`만 ${a}세라 나이(15~39세) 밖이다.`);
+  if(c.got.has('naeil'))return no('이미 가입했다.');
+  if(c.got.has('double'))return no('희망두배 청년통장과 중복 가입이 안 된다.');
+  if(!c.work)return no('월 10만원 이상 근로·사업소득이 있어야 한다.');
+  if(P.welfare!=='none')return ok('근로 중이고 수급·차상위 가구라 대상이다.');
+  return c.hhp<=50?ck(`소득은 중위 ${c.hhp.toFixed(0)}%로 50% 이하다. 재산 환산·가구 범위는 복지로 모의계산으로 확인한다.`):no(`가구 소득이 중위 ${c.hhp.toFixed(0)}%로 50%를 넘는다.`);
+ case '서울시 희망두배 청년통장':
+  if(!c.seoul)return no('서울 거주자만 대상이다.');
+  if(a<18||a>34)return no(`만 ${a}세라 나이(18~34세) 밖이다.`);
+  if(c.got.has('double'))return no('이미 가입했다.');
+  if(c.got.has('naeil'))return no('청년내일저축계좌와 중복 가입이 안 된다.');
+  if(!c.work)return no('근로 중이어야 한다.');
+  if(c.inc>2550000)return no('본인 세전 월소득이 255만원을 넘는다.');
+  if(c.pinc!==null&&c.pinc*12>=1e8)return no('부모 소득이 연 1억원 이상이다.');
+  return ok(`근로 청년, 세전 월 ${won(c.inc)}으로 255만원 이하다.`);
+ case '청년미래적금':
+  if(a<19||a>34)return no(`만 ${a}세라 나이(19~34세) 밖이다.`);
+  if(c.got.has('mirae'))return no('이미 가입했다.');
+  if(!c.work)return ck('근로·사업소득이 있어야 가입할 수 있다.');
+  return c.inc*12<=75e6?ok(`연 소득 약 ${Math.round(c.inc*12/1e4).toLocaleString('ko-KR')}만원으로 7,500만원 이하다.`):no('개인 연소득이 7,500만원을 넘는다.');
+ case '국가장학금 Ⅰ유형(2027-1학기)':
+  if(!c.stu&&P.school!=='leave')return no('대학 재학생만 대상이다.');
+  if(c.band===null)return ck('학자금 지원구간을 넣으면 예상 금액을 알려준다.');
+  if(c.band===0)return ok('기초·차상위라 등록금 전액 지원 대상이다.');
+  if(c.band<=3)return ok(`${c.band}구간 → ‘가’ 구간, 연 최대 600만원.`);
+  if(c.band<=6)return ok(`${c.band}구간 → ‘나’ 구간, 연 최대 440만원.`);
+  if(c.band<=8)return ok(`${c.band}구간 → ‘다’ 구간, 연 최대 360만원.`);
+  if(c.band===9)return ok('9구간 → ‘라’ 구간, 연 최대 100만원.');
+  return no('10구간(‘마’)은 Ⅰ유형 지원이 없다.');
+ case '국가근로장학금':
+  if(!c.stu)return no('재학생만 대상이다.');
+  if(c.band===null)return ck('지원구간 9구간 이하면 신청할 수 있다.');
+  return c.band<=9?ok(`지원구간 ${c.band===0?'기초·차상위':c.band+'구간'}으로 대상이다.`):no('10구간은 대상이 아니다.');
+ case '서울영커리언스 인턴십':
+  return (P.school==='enrolled'||P.school==='leave'||P.school==='grad-soon')&&c.seoul?ok('서울 거주 대학 재학생 대상이다.'):no('서울 거주 대학 재학생만 대상이다.');
+ case '서울형 청년인턴 직무캠프':
+  if(!c.seoul||a<18||a>34)return no('만 18~34세 서울 청년만 대상이다.');
+  return P.job==='full'?no('미취업자만 대상이다.'):P.job==='part'?ck('아르바이트 중이면 미취업 인정 여부를 공고에서 확인한다.'):ok('미취업 서울 청년이라 대상이다.');
+ case '국민내일배움카드':
+  if(P.school==='grad'||P.school==='none'||P.school==='grad-soon')return ok('졸업(예정)자라 발급 대상이다.');
+  return num(P.year)>=3?ok('졸업까지 2년 이내라 발급 대상이다.'):ck(`${P.year}학년이라 졸업까지 2년 이내가 되면(보통 3학년) 발급된다.`);
+ case '서울 청년수당':
+  if(!c.seoul||a<19||a>34)return no('만 19~34세 서울 청년만 대상이다.');
+  if(c.got.has('sudang'))return no('이미 받은 적이 있다(생애 1회).');
+  if(P.school!=='grad'&&P.school!=='none')return no('최종학력 졸업자만 대상이다.');
+  if(P.job==='full')return no('미취업 또는 단기 근로자만 대상이다.');
+  return c.hhp<=150?ok(`졸업 후 미취업, 가구 소득 중위 ${c.hhp.toFixed(0)}%로 대상이다.`):no('가구 소득이 중위 150%를 넘는다.');
+ case '서울청년문화패스':
+  if(!c.seoul)return no('서울 거주자만 대상이다.');
+  return a>=21&&a<=23?ck(`만 ${a}세. 2027년 연령 기준(2026년은 21~23세)이 같으면 해당된다.`):no(`만 ${a}세라 2026년 기준 연령(21~23세) 밖이다.`);
+ case '기후동행패스(모두의카드·K-패스)':
+  return c.seoul&&a>=19&&a<=39?ok('서울 거주 19~39세라 청년 혜택이 적용된다.'):ck('서울 거주 19~39세에게 청년 혜택이 붙는다.');
+ }
+ return null;
+}
+const fm=document.getElementById('fm'),res=document.getElementById('res'),msg=document.getElementById('msg');
+const fillForm=p=>{if(!p)return;for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox')el.checked=(p.got||[]).includes(el.value);else if(p[el.name]!=null)el.value=p[el.name]}};
+const readForm=()=>{const p={got:[]};for(const el of fm.elements){if(!el.name)continue;if(el.type==='checkbox'){if(el.checked)p.got.push(el.value)}else p[el.name]=el.value.trim()}return p};
+function drawRes(){
+ if(!P){res.hidden=true;fm.hidden=false;return}
+ const c=calc(P);fm.hidden=true;res.hidden=false;
+ const W=160,x=v=>Math.min(100,v/W*100),p=c.hhp;
+ const TH=[[32,'생계급여 선정기준'],[48,'주거급여 · 서울시 청년월세 하한(48% 초과여야 함)'],[50,'청년내일저축계좌(가구 소득인정액)'],[60,'국토부 청년월세(본인 소득)'],[100,'국토부 청년월세(원가구) · 행복주택 등'],[150,'서울 청년수당 · 문화패스 상한']];
+ const J=D.map(d=>[d,judge(d[1])]).filter(z=>z[1]);
+ const cnt={ok:0,chk:0,no:0};J.forEach(z=>cnt[z[1][0]]++);const tot=J.length||1;
+ const grp=[['ok','해당 가능'],['chk','확인 필요'],['no','현재 해당 없음']];
+ res.innerHTML=`<div class="tiles">
+  <div class="tile"><b>만 ${c.age??'-'}세</b><span>${esc(P.city)} ${esc(P.gu||'')}</span></div>
+  <div class="tile"><b>${p.toFixed(1)}%</b><span>${c.hh}인 가구 기준 중위소득 대비</span></div>
+  <div class="tile"><b style="color:var(--ok)">${cnt.ok}개</b><span>해당 가능 지원</span></div>
+  <div class="tile"><b style="color:var(--chk)">${cnt.chk}개</b><span>확인 필요</span></div></div>
+ <div class="ib"><h2>소득 위치</h2><span class="no">월평균 세전 ${won(c.inc)} · ${c.hh}인 가구 기준 중위소득 ${won(MEDS[c.hh])}</span>
+  <div class="big">중위소득 ${p.toFixed(1)}%</div>
+  <p class="fine" style="margin:0">비과세 ${won(num(P.nontax))}을 빼면 ${((c.inc-num(P.nontax))/MEDS[c.hh]*100).toFixed(1)}%${c.orig!==null?` · 원가구(${c.phh}인, 부모님+본인) 기준 ${c.orig.toFixed(1)}%`:''}</p>
+  <div class="mb" role="img" aria-label="내 소득은 기준 중위소득의 ${p.toFixed(1)}%"><div class="fill" style="width:${x(p)}%"></div>${TH.map(([v])=>`<div class="tk" style="left:${v/W*100}%"></div>`).join('')}<div class="me" style="left:calc(${x(p)}% - 1px)"><i>나 ${p.toFixed(0)}%</i></div></div>
+  <div class="ax"><span>0%</span><span>50%</span><span>100%</span><span>150%</span></div>
+  <ul class="th">${TH.map(([v,l])=>`<li class="${p<=v?'under':'over'}"><span class="p">${v}%</span><span class="v">${won(MEDS[c.hh]*v/100)}</span><span>${esc(l)}</span></li>`).join('')}</ul>
+  <p class="fine">초록 = 내 소득이 기준선 아래. 실제 판정은 건강보험료나 소득인정액(재산 환산 포함)으로 해서 조금 다를 수 있다.</p></div>
+ <div class="jd"><h2>맞춤 판정</h2>
+  <div class="stk">${grp.map(([k])=>`<i style="width:${cnt[k]/tot*100}%;background:var(--${k==='no'?'ln':k})"></i>`).join('')}</div>
+  <div class="lg">${grp.map(([k,l])=>`<span><b style="background:var(--${k==='no'?'ln':k})"></b>${l} ${cnt[k]}</span>`).join('')}</div>
+  ${grp.map(([k,l])=>{const it=J.filter(z=>z[1][0]===k);return it.length?`<h2 style="font-size:17px;margin-top:22px">${l}</h2><ul class="jl">${it.map(([d,j])=>`<li>${fp(k)}<div><b>${esc(d[1])}</b><span class="r">${esc(j[1])}</span></div></li>`).join('')}</ul>`:''}).join('')}
+ </div>
+ <div class="act"><button class="btn" type="button" id="edit">정보 수정</button><button class="btn ghost" type="button" id="clr2">정보 지우기</button></div>`;
+ document.getElementById('edit').addEventListener('click',()=>{fm.hidden=false;res.hidden=true;fillForm(P);window.scrollTo(0,0)});
+ document.getElementById('clr2').addEventListener('click',clearP);
+}
+function clearP(){P=null;try{localStorage.removeItem(KEY)}catch(e){}fm.reset();msg.textContent='저장된 정보를 지웠다.';drawRes();drawCat()}
+fm.addEventListener('submit',e=>{e.preventDefault();P=readForm();let saved=true;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e2){saved=false}msg.textContent=saved?'':'이 브라우저는 저장을 막아서 이번 방문 동안만 유지된다.';drawRes();drawCat();window.scrollTo(0,0)});
+document.getElementById('clr').addEventListener('click',clearP);
+fillForm(P);drawRes();
+
+/* 라우팅 */
+const route=()=>{
+ const h=(location.hash||'#home').slice(1);curCat=CATS.find(c=>c[0]===h)||null;
+ const v=curCat?'cat':h==='me'?'inc':'home';
+ ['home','cat','inc'].forEach(id=>document.getElementById(id).hidden=id!==v);
+ const cur=curCat?curCat[0]:v==='inc'?'me':'home';nav.querySelectorAll('a').forEach(a=>a.dataset.h===cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ nav.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+ if(curCat){filt='all';document.querySelectorAll('.tg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));drawCat()}
+ window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',route);route();drawHome();
+
+/* 데이터: 같은 아티팩트의 feed.json (로그인 없이 열림) */
+const fn=document.getElementById('fn');
+fetch('feed.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+ feedItems=Array.isArray(j.items)?j.items.filter(x=>x&&typeof x==='object'):[];
+ document.getElementById('lastRun').textContent=j.lastRun?String(j.lastRun):'아직 없음';
+ fn.textContent=`매일 오전 8시 업데이트 · 총 ${feedItems.length}건`;drawHome();drawCat();
+}).catch(()=>{fn.textContent='새 소식을 불러오지 못했다. 잠시 뒤 새로고침한다.';document.getElementById('lastRun').textContent='-'});
+}
+</script>
+</body></html>
