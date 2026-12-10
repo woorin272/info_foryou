@@ -293,43 +293,43 @@ const fp=f=>{if(!f||typeof P==='undefined'||!P)return '';const x=FIT[f]||FIT.chk
 const dfit=x=>{if(!x.k||typeof P==='undefined'||!P)return '';const j=judge(x.k);return j?j[0]:''};
 document.getElementById('today').textContent=`${today.getMonth()+1}월 ${today.getDate()}일 ${'일월화수목금토'[today.getDay()]}요일`;
 const DL=[
- {d:'2026-12-16',t:'LH 26년 4차 청년 매입임대 예비입주자',s:'12/14(월)~16(수) 16시 · LH청약플러스 · 서울 20개 구, 시세 40~50%',f:'ok',k:'LH 청년 매입임대주택'},
- {d:'2026-12-16',t:'SH 보증금지원형 장기안심주택(2차)',s:'12/14~16 17시 · 보증금 최대 7천만원 최장 10년 무이자 · 청년 3,000호',f:'chk',k:'SH 보증금지원형 장기안심주택'},
- {d:'2026-12-31',t:'LH 청년 전세임대 1순위 수시모집 마감',s:'수도권 지원한도 1.2억 · 1순위(수급·차상위 가구 등)만',f:'chk',k:'LH 청년 전세임대'},
+ {d:'2026-12-16',t:'LH 26년 4차 청년 매입임대 예비입주자',s:'12/14(월)~16(수) 16시 · LH청약플러스 · 서울 20개 구, 시세 40~50%',f:'ok',k:'LH 청년 매입임대주택',u:'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26'},
+ {d:'2026-12-16',t:'SH 보증금지원형 장기안심주택(2차)',s:'12/14~16 17시 · 보증금 최대 7천만원 최장 10년 무이자 · 청년 3,000호',f:'chk',k:'SH 보증금지원형 장기안심주택',u:'https://housing.seoul.go.kr/site/main/sh/publicSale//view?seq=4'},
+ {d:'2026-12-31',t:'LH 청년 전세임대 1순위 수시모집 마감',s:'수도권 지원한도 1.2억 · 1순위(수급·차상위 가구 등)만',f:'chk',k:'LH 청년 전세임대',u:'https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026'},
  {d:'2027-01-07',t:'2027-1학기 국가장학금 1차 신청 마감',s:'18시 · 부모님 정보제공 동의는 1/14 18시까지',f:'ok',k:'국가장학금 Ⅰ유형(2027-1학기)'},
  {d:'2027-01-14',t:'국가장학금 가구원 동의·서류 마감',s:'동의 안 하면 지원구간 산정 불가',f:'ok',k:'국가장학금 Ⅰ유형(2027-1학기)'},
- {d:'2027-01-11',t:'서울영커리언스 인턴십 1학기 청년 모집(예정)',s:'1월 초 300명 선발 예정 · 3월부터 최대 6개월 유급 인턴',f:'ok',est:1,k:'서울영커리언스 인턴십'},
+ {d:'2027-01-11',t:'서울영커리언스 인턴십 1학기 청년 모집(예정)',s:'1월 초 300명 선발 예정 · 3월부터 최대 6개월 유급 인턴',f:'ok',est:1,k:'서울영커리언스 인턴십',u:'https://mediahub.seoul.go.kr/archives/2020200'},
 ];
 
 const L={bok:'https://www.bokjiro.go.kr',sh:'https://housing.seoul.go.kr',lh:'https://apply.lh.or.kr',ish:'https://www.i-sh.co.kr',my:'https://www.myhome.go.kr',ys:'https://youth.seoul.go.kr',ks:'https://www.kosaf.go.kr',w24:'https://www.work24.go.kr',acc:'https://account.welfare.seoul.kr',job:'https://job.seoul.go.kr',kinfa:'https://www.kinfa.or.kr',kp:'https://korea-pass.kr',yc:'https://www.youthcenter.go.kr',lk:'https://linkareer.com',cp:'https://www.campuspick.com',afy:'https://www.allforyoung.com',sesac:'https://sesac.seoul.kr'};
 const D=[
- ['주거비','국토부 청년월세 지원','월 최대 20만원 × 최대 24개월(생애 1회)','2026 접수 5/29 마감 · 2027년 봄 재공고 예상(계속사업)','ok','본인 소득 중위 60%(153.9만원) 이하, 원가구 100% 이하 조건. ‘내 정보’를 입력하면 해당 여부를 따로 판정해준다. 2026년부터 청약통장 요건 폐지.',L.bok],
- ['주거비','서울시 청년월세지원','월 최대 20만원 × 12개월','2026 접수 5/6~5/19 마감 · 2027년 4~5월 예상','chk','가구 중위소득 48% 초과~150% 이하가 조건이다. 소득이 48% 이하로 잡히면 오히려 제외되고, 그 구간은 국토부 사업이 맞다. 두 사업 중복 수혜 불가.',L.sh],
+ ['주거비','국토부 청년월세 지원','월 최대 20만원 × 최대 24개월(생애 1회)','2026 접수 5/29 마감 · 2027년 봄 재공고 예상(계속사업)','ok','본인 소득 중위 60%(153.9만원) 이하, 원가구 100% 이하 조건. ‘내 정보’를 입력하면 해당 여부를 따로 판정해준다. 2026년부터 청약통장 요건 폐지.','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html'],
+ ['주거비','서울시 청년월세지원','월 최대 20만원 × 12개월','2026 접수 5/6~5/19 마감 · 2027년 4~5월 예상','chk','가구 중위소득 48% 초과~150% 이하가 조건이다. 소득이 48% 이하로 잡히면 오히려 제외되고, 그 구간은 국토부 사업이 맞다. 두 사업 중복 수혜 불가.','https://housing.seoul.go.kr/site/main/content/sh01_060513'],
  ['주거비','청년 주거급여 분리지급','서울 1인 기준임대료 최대 36.9만원/월','상시(주민센터·복지로)','chk','만 30세 미만 미혼 청년은 부모 가구에 포함해 본다. 부모님 가구가 주거급여 수급 중이고 다른 시·군에 산다면 내 월세를 따로 받을 수 있다. 부모님 수급 여부부터 확인.',L.bok],
- ['주거비','서울 청년 임차보증금 이자지원','전월세 보증금 대출이자 지원','상시(서울주거포털)','ok','2026.6.5부터 연소득 기준이 5,000만원 이하로 완화됐다. 보증금을 대출로 마련해 이사할 때 쓸 수 있다.',L.sh],
- ['임대주택','LH 청년 매입임대주택','시세 40~50%, 보증금 100~200만원','26년 4차 예비입주자 12/14~16','ok','본인 무주택·미혼 청년. 2순위(본인+부모 소득 도시근로자 100% 이하)나 3순위로 신청 가능성이 크다. 최장 10년 거주.',L.lh],
- ['임대주택','SH 청년 매입임대 · 기숙사형 청년주택','시세 대비 저렴, 서울 전역','2026 1차 7월 접수 마감 · 2027 1차 상반기 예상','ok','LH와 별도 공고라 둘 다 노릴 수 있다. 매입임대와 기숙사형은 중복 신청 가능(당첨 시 한 곳만 입주).',L.ish],
- ['임대주택','행복주택(SH·LH)','시세 60~80% 수준','SH 2026 2차 9월 마감 · 다음 차수 공고 대기','ok','청년 계층(19~39세 무주택)으로 신청. 같은 시기 다른 공고와 중복 신청하면 전부 무효라 하나를 골라야 한다.',L.ish],
- ['임대주택','청년안심주택(역세권 청년주택)','공공임대분은 시세 30~50%','2026 2차 7/31 공고 마감 · 2027 1차 예상','ok','역세권 신규 단지와 재공급 물량이 수시로 나오니 공고를 계속 본다.',L.ish],
- ['임대주택','SH 보증금지원형 장기안심주택','보증금 최대 7천만원 무이자(최장 10년)','2026 2차 12/14~16','chk','직접 구한 집의 보증금 일부를 무이자로 지원받는 방식. 지금 월세 집을 전세로 바꾸거나 이사를 계획할 때만 의미가 있다.',L.ish],
- ['임대주택','LH 청년 전세임대','수도권 1.2억 한도, 저리 재임대','1순위 수시모집 12/31까지','chk','이번 수시모집은 1순위(수급·차상위·한부모 가구 등)만 받는다. 부모님 가구가 차상위 이하면 해당될 수 있다. 2·3순위는 별도 공고.',L.lh],
- ['자산·금융','청년내일저축계좌','월 10만원 저축 → 정부 월 30만원 매칭, 3년 1,440만원','2026 5/4~5/20 마감 · 2027년 5월경 예상','chk','가구 소득인정액 중위 50%(128.2만원) 이하 근로 청년. 가구 범위·재산 환산에 따라 결과가 갈린다. 희망두배 청년통장과 중복 불가.',L.bok],
- ['자산·금융','서울시 희망두배 청년통장','월 15만원 → 서울시 1:1 매칭, 3년 1,080만원','2026 6/8~6/19 마감 · 2027년 6월경 예상','ok','서울 거주 18~34세 근로 청년, 본인 세전 월 255만원 이하, 부모 소득 연 1억 미만. 아르바이트 소득도 인정된다.',L.acc],
- ['자산·금융','청년미래적금','월 최대 50만원, 3년 만기 + 정부기여금·비과세','2026 첫 모집 6/22~7/3 마감 · 다음 모집 공고 확인','ok','만 19~34세, 개인소득 연 7,500만원 이하, 가구 중위 200% 이하. 소득이 낮을수록 우대형 기여금이 크다.',L.kinfa],
+ ['주거비','서울 청년 임차보증금 이자지원','전월세 보증금 대출이자 지원','상시(서울주거포털)','ok','2026.6.5부터 연소득 기준이 5,000만원 이하로 완화됐다. 보증금을 대출로 마련해 이사할 때 쓸 수 있다.','https://housing.seoul.go.kr/site/main/content/sh01_040901'],
+ ['임대주택','LH 청년 매입임대주택','시세 40~50%, 보증금 100~200만원','26년 4차 예비입주자 12/14~16','ok','본인 무주택·미혼 청년. 2순위(본인+부모 소득 도시근로자 100% 이하)나 3순위로 신청 가능성이 크다. 최장 10년 거주.','https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26'],
+ ['임대주택','SH 청년 매입임대 · 기숙사형 청년주택','시세 대비 저렴, 서울 전역','2026 1차 7월 접수 마감 · 2027 1차 상반기 예상','ok','LH와 별도 공고라 둘 다 노릴 수 있다. 매입임대와 기숙사형은 중복 신청 가능(당첨 시 한 곳만 입주).','https://housing.seoul.go.kr/site/main/sh/publicLease/list'],
+ ['임대주택','행복주택(SH·LH)','시세 60~80% 수준','SH 2026 2차 9월 마감 · 다음 차수 공고 대기','ok','청년 계층(19~39세 무주택)으로 신청. 같은 시기 다른 공고와 중복 신청하면 전부 무효라 하나를 골라야 한다.','https://housing.seoul.go.kr/site/main/sh/publicLease/list'],
+ ['임대주택','청년안심주택(역세권 청년주택)','공공임대분은 시세 30~50%','2026 2차 7/31 공고 마감 · 2027 1차 예상','ok','역세권 신규 단지와 재공급 물량이 수시로 나오니 공고를 계속 본다.','https://housing.seoul.go.kr/site/main/sh/publicLease/list'],
+ ['임대주택','SH 보증금지원형 장기안심주택','보증금 최대 7천만원 무이자(최장 10년)','2026 2차 12/14~16','chk','직접 구한 집의 보증금 일부를 무이자로 지원받는 방식. 지금 월세 집을 전세로 바꾸거나 이사를 계획할 때만 의미가 있다.','https://housing.seoul.go.kr/site/main/sh/publicSale//view?seq=4'],
+ ['임대주택','LH 청년 전세임대','수도권 1.2억 한도, 저리 재임대','1순위 수시모집 12/31까지','chk','이번 수시모집은 1순위(수급·차상위·한부모 가구 등)만 받는다. 부모님 가구가 차상위 이하면 해당될 수 있다. 2·3순위는 별도 공고.','https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancList.do?mi=1026'],
+ ['자산·금융','청년내일저축계좌','월 10만원 저축 → 정부 월 30만원 매칭, 3년 1,440만원','2026 5/4~5/20 마감 · 2027년 5월경 예상','chk','가구 소득인정액 중위 50%(128.2만원) 이하 근로 청년. 가구 범위·재산 환산에 따라 결과가 갈린다. 희망두배 청년통장과 중복 불가.','https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1309656_1118.html'],
+ ['자산·금융','서울시 희망두배 청년통장','월 15만원 → 서울시 1:1 매칭, 3년 1,080만원','2026 6/8~6/19 마감 · 2027년 6월경 예상','ok','서울 거주 18~34세 근로 청년, 본인 세전 월 255만원 이하, 부모 소득 연 1억 미만. 아르바이트 소득도 인정된다.','https://youth.seoul.go.kr/content.do?key=2310100070'],
+ ['자산·금융','청년미래적금','월 최대 50만원, 3년 만기 + 정부기여금·비과세','2026 첫 모집 6/22~7/3 마감 · 다음 모집 공고 확인','ok','만 19~34세, 개인소득 연 7,500만원 이하, 가구 중위 200% 이하. 소득이 낮을수록 우대형 기여금이 크다.','https://fill4young.kinfa.or.kr/yfs/main'],
  ['자산·금융','서울 학자금대출 이자 지원','학자금 대출 이자 지원','매년 2월 접수','chk','한국장학재단 학자금 대출이 있을 때만 해당. 없으면 넘어가도 된다.',L.ys],
  ['학업·장학','국가장학금 Ⅰ유형(2027-1학기)','‘가’ 구간(현 1~3구간) 연 최대 600만원','1차 신청 ~2027.1.7 18시','ok','2027년부터 1~3구간은 ‘가’ 구간으로 묶인다. 재학생은 1차 신청이 원칙이고, 놓치면 재학 중 2회만 2차 구제된다.',L.ks],
  ['학업·장학','국가근로장학금','교내 시급 10,320원 · 교외 12,790원(2026)','학기별 신청(국가장학금 1차 신청 필요)','ok','지원구간 9구간 이하 대상. 일반 아르바이트보다 시급이 높고 공부와 병행하기 쉽다.',L.ks],
- ['취업·인턴','서울영커리언스 인턴십','최대 6개월 유급 인턴(2027 서울형 생활임금 기준)','2027-1학기 청년 모집 1월 초 예정','ok','대학 재학생 대상 직무실습. 2027년부터 1,000명으로 확대, 근로계약·4대보험 의무화. FP&A·PM 같은 직무 탐색에 좋다.',L.ys],
+ ['취업·인턴','서울영커리언스 인턴십','최대 6개월 유급 인턴(2027 서울형 생활임금 기준)','2027-1학기 청년 모집 1월 초 예정','ok','대학 재학생 대상 직무실습. 2027년부터 1,000명으로 확대, 근로계약·4대보험 의무화. FP&A·PM 같은 직무 탐색에 좋다.','https://mediahub.seoul.go.kr/archives/2020200'],
  ['취업·인턴','서울형 청년인턴 직무캠프','직무교육 90시간 + 기업 인턴','2026 3/27~4/7 · 2027년 3월 예상','chk','만 18~34세 미취업 서울 청년. 경영사무·마케팅·국제협력·AI 분야. 재학·알바 중이면 미취업 요건 확인.',L.job],
- ['취업·인턴','국민내일배움카드','5년간 300~500만원 훈련비','상시(고용24)','chk','졸업까지 2년 이내(4년제 보통 3학년)부터 발급. 회계·엑셀·데이터 과정 수강에 쓸 수 있다.',L.w24],
- ['취업·인턴','서울 청년수당','월 50만원 × 최대 6개월','2026 3월·5월 모집 · 2027년 3월 예상','no','최종학력 졸업자인 미취업 청년만 가능. 졸업 후에 다시 본다.',L.ys],
+ ['취업·인턴','국민내일배움카드','5년간 300~500만원 훈련비','상시(고용24)','chk','졸업까지 2년 이내(4년제 보통 3학년)부터 발급. 회계·엑셀·데이터 과정 수강에 쓸 수 있다.','https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do'],
+ ['취업·인턴','서울 청년수당','월 50만원 × 최대 6개월','2026 3월·5월 모집 · 2027년 3월 예상','no','최종학력 졸업자인 미취업 청년만 가능. 졸업 후에 다시 본다.','https://news.seoul.go.kr/gov/archives/578136'],
  ['진로·자기계발','청년취업사관학교(SeSAC)','무료 IT·AI·데이터 교육','과정별 상시 모집','ok','서울 거주 청년 대상 무료 교육. 재무분석·데이터 과정은 FP&A 준비에도 도움된다.',L.sesac],
- ['진로·자기계발','서울청년센터(자치구별)','진로·노무 상담, 소모임, 스터디 공간','상시 프로그램','ok','서울 자치구마다 청년센터가 있다. 진로 상담과 소모임, 스터디 공간을 무료로 쓸 수 있다.',L.ys],
+ ['진로·자기계발','서울청년센터(자치구별)','진로·노무 상담, 소모임, 스터디 공간','상시 프로그램','ok','서울 자치구마다 청년센터가 있다. 진로 상담과 소모임, 스터디 공간을 무료로 쓸 수 있다.','https://youth.seoul.go.kr/content.do?key=2310100048'],
  ['진로·자기계발','청년인생설계학교','진로 탐색 코스','차수별 모집(2026 스타터코스 11월 마감)','ok','CPA·FP&A 같은 진로 방향을 구조적으로 정리할 때 좋다.',L.ys],
- ['대외활동','서울청년센터 서포터즈','활동비·수료증','자치구별 연 1회 모집','ok','자치구 청년정책 홍보 콘텐츠를 만드는 활동. 사는 구의 청년센터 공고를 본다.',L.lk],
+ ['대외활동','서울청년센터 서포터즈','활동비·수료증','자치구별 연 1회 모집','ok','자치구 청년정책 홍보 콘텐츠를 만드는 활동. 사는 구의 청년센터 공고를 본다.','https://youth.seoul.go.kr/content.do?key=2310100048'],
  ['대외활동','기업·기관 서포터즈 · 공모전','활동비, 상금, 수료증','상시','ok','링커리어·캠퍼스픽·요즘것들에서 ‘금융’, ‘회계’, ‘서포터즈’로 검색해 알림 설정. 새 소식란에도 매일 추려 올린다.',L.lk],
  ['생활·문화','기후동행패스(모두의카드·K-패스)','청년 대중교통비 30% 환급 등','상시','ok','2026.9.1부터 기후동행카드가 K-패스 연계 ‘기후동행패스’로 바뀌었다. 서울 거주 인증하면 39세까지 청년 혜택.',L.kp],
- ['생활·문화','서울청년문화패스','공연·전시 관람비 최대 20만원','2026 모집 11월 종료 · 2027 조기모집 12월 말 예상','chk','2026년은 21~23세(2003~2005년생)가 대상이었다. 2027년 연령 기준이 같으면 다시 해당될 수 있다.',L.ys],
+ ['생활·문화','서울청년문화패스','공연·전시 관람비 최대 20만원','2026 모집 11월 종료 · 2027 조기모집 12월 말 예상','chk','2026년은 21~23세(2003~2005년생)가 대상이었다. 2027년 연령 기준이 같으면 다시 해당될 수 있다.','https://youth.seoul.go.kr/site/main/content/cp_intro'],
 ];
 
 const LK=[['복지로','청년월세·주거급여·내일저축',L.bok],['서울주거포털','서울시 청년월세·이자지원',L.sh],['SH 인터넷청약','행복주택·청년안심주택',L.ish],['LH청약플러스','매입임대·전세임대',L.lh],['마이홈포털','공공임대 자가진단',L.my],['청년몽땅정보통','서울 청년정책 전체',L.ys],['온통청년','전국 청년정책',L.yc],['한국장학재단','국가장학금·근로장학',L.ks],['고용24','내일배움카드',L.w24],['링커리어','대외활동·인턴',L.lk],['캠퍼스픽','공모전·서포터즈',L.cp],['요즘것들','대외활동 큐레이션',L.afy]];
@@ -350,7 +350,7 @@ nav.innerHTML=[['home','홈'],...CATS.map(c=>[c[0],c[1]]),['me','내 정보']].m
 
 let feedItems=[],filt='all',curCat=null;
 /* 홈 */
-const upcoming=()=>{const seen=new Set();return [...DL.map(x=>({...x,f:dfit(x)})),...feedItems.filter(x=>parse(x.end)).map(x=>({d:x.end,t:x.title,s:[x.org,x.period].filter(Boolean).join(' · '),f:'',nw:1}))].filter(x=>{const d=parse(x.d);const k2=x.d+'|'+String(x.t).split(' ')[0];if(!d||dday(d)<0||seen.has(x.t)||seen.has(k2))return false;seen.add(x.t);seen.add(k2);return true}).sort((a,b)=>parse(a.d)-parse(b.d))};
+const upcoming=()=>{const seen=new Set();return [...DL.map(x=>({...x,f:dfit(x)})),...feedItems.filter(x=>parse(x.end)).map(x=>({d:x.end,t:x.title,s:[x.org,x.period].filter(Boolean).join(' · '),f:'',nw:1,u:x.url}))].filter(x=>{const d=parse(x.d);const k2=x.d+'|'+String(x.t).split(' ')[0];if(!d||dday(d)<0||seen.has(x.t)||seen.has(k2))return false;seen.add(x.t);seen.add(k2);return true}).sort((a,b)=>parse(a.d)-parse(b.d))};
 const drawHome=()=>{
  const up=upcoming(),real=up.filter(x=>!x.est);
  const n7=real.filter(x=>dday(parse(x.d))<=7).length,n30=real.filter(x=>dday(parse(x.d))<=30).length;
@@ -358,11 +358,12 @@ const drawHome=()=>{
  document.getElementById('ann').innerHTML=`마감 임박 <b>${n7}건</b>`;
  const f=real[0];
  if(f&&today>parse('2026-12-16')){const k=dday(parse(f.d));document.getElementById('uh').textContent=`${k===0?'오늘':'D-'+k} ${f.t} 마감`}
- document.getElementById('uc').innerHTML=f?`<div class="big">${dtx(dday(parse(f.d)))}<small>${parse(f.d).getMonth()+1}월 ${parse(f.d).getDate()}일</small></div><h3>${esc(f.t)}</h3><div class="s">${fp(f.f)}${esc(f.s)}</div><ul>${real.slice(1,4).map(x=>`<li><b>${dtx(dday(parse(x.d)))}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'<p>가까운 마감이 없다.</p>';
- document.getElementById('dl').innerHTML=up.slice(0,10).map(x=>{const d=parse(x.d),n=dday(d);return `<li><div class="dd">${d.getMonth()+1}.${pad(d.getDate())}</div><div><b>${esc(x.t)}</b><span class="s">${x.nw?'<span class="pill new">새 소식</span>':''}${fp(x.f)}${esc(x.s)}</span></div><div class="dn ${n>14?'far':''}">${dtx(n)}${x.est?' · 예정':''}</div></li>`}).join('')||'<li><div></div><div>다가오는 마감이 없다.</div></li>';
+ document.getElementById('uc').innerHTML=f?`<div class="big">${dtx(dday(parse(f.d)))}<small>${parse(f.d).getMonth()+1}월 ${parse(f.d).getDate()}일</small></div><h3>${tl(f)}</h3><div class="s">${fp(f.f)}${esc(f.s)}</div><ul>${real.slice(1,4).map(x=>`<li><b>${dtx(dday(parse(x.d)))}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'<p>가까운 마감이 없다.</p>';
+ document.getElementById('dl').innerHTML=up.slice(0,10).map(x=>{const d=parse(x.d),n=dday(d);return `<li><div class="dd">${d.getMonth()+1}.${pad(d.getDate())}</div><div><b>${tl(x)}</b><span class="s">${x.nw?'<span class="pill new">새 소식</span>':''}${fp(x.f)}${esc(x.s)}</span></div><div class="dn ${n>14?'far':''}">${dtx(n)}${x.est?' · 예정':''}</div></li>`}).join('')||'<li><div></div><div>다가오는 마감이 없다.</div></li>';
  const list=feedItems.slice().sort((a,b)=>String(b.added).localeCompare(String(a.added))).slice(0,20);
  document.getElementById('feed').innerHTML=list.length?list.map(fcard).join(''):'<div class="empty">아직 추가된 소식이 없다. 매일 아침 새 공고가 이곳에 쌓인다.</div>';
 };
+const tl=x=>safe(x.u)?`<a href="${safe(x.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(x.t)} ↗</a>`:esc(x.t);
 const fcard=x=>{const e=parse(x.end),n=e?dday(e):null;return `<article class="it"><div class="tag">${x.added===ymd(today)?'<span class="pill new">오늘</span>':''}<span class="no">${esc(x.cat)}</span></div><b>${esc(x.title)}</b><p>${esc(x.note)}</p><div class="w">${esc(x.period||'')}${n!==null?(n>=0?` · D-${n}`:' · 마감'):''}</div>${safe(x.url)?`<a href="${safe(x.url)}" target="_blank" rel="noopener">공고 보기 ↗</a>`:''}</article>`};
 const trk=document.getElementById('feed');
 document.getElementById('pv').addEventListener('click',()=>trk.scrollBy({left:-trk.clientWidth*.8,behavior:'smooth'}));
