@@ -360,7 +360,8 @@ const drawHome=()=>{
  if(f&&today>parse('2026-12-16')){const k=dday(parse(f.d));document.getElementById('uh').textContent=`${k===0?'오늘':'D-'+k} ${f.t} 마감`}
  document.getElementById('uc').innerHTML=f?`<div class="big">${dtx(dday(parse(f.d)))}<small>${parse(f.d).getMonth()+1}월 ${parse(f.d).getDate()}일</small></div><h3>${tl(f)}</h3><div class="s">${fp(f.f)}${esc(f.s)}</div><ul>${real.slice(1,4).map(x=>`<li><b>${dtx(dday(parse(x.d)))}</b><span>${esc(x.t)}</span></li>`).join('')}</ul>`:'<p>가까운 마감이 없다.</p>';
  document.getElementById('dl').innerHTML=up.slice(0,10).map(x=>{const d=parse(x.d),n=dday(d);return `<li><div class="dd">${d.getMonth()+1}.${pad(d.getDate())}</div><div><b>${tl(x)}</b><span class="s">${x.nw?'<span class="pill new">새 소식</span>':''}${fp(x.f)}${esc(x.s)}</span></div><div class="dn ${n>14?'far':''}">${dtx(n)}${x.est?' · 예정':''}</div></li>`}).join('')||'<li><div></div><div>다가오는 마감이 없다.</div></li>';
- const list=feedItems.slice().sort((a,b)=>String(b.added).localeCompare(String(a.added))).slice(0,20);
+ const live=x=>{const e=parse(x.end);return !e||dday(e)>=0};
+ const list=feedItems.filter(live).sort((a,b)=>String(b.added).localeCompare(String(a.added))).slice(0,20);
  document.getElementById('feed').innerHTML=list.length?list.map(fcard).join(''):'<div class="empty">아직 추가된 소식이 없다. 매일 아침 새 공고가 이곳에 쌓인다.</div>';
 };
 const tl=x=>safe(x.u)?`<a href="${safe(x.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(x.t)} ↗</a>`:esc(x.t);
@@ -376,7 +377,7 @@ const drawCat=()=>{
  document.getElementById('cn').textContent=`[${pad(i+1)}]`;document.getElementById('ct').textContent=name;document.getElementById('cd').textContent=desc;
  const r=D.filter(x=>x[0]===name&&(filt==='all'||!P||(judge(x[1])||['no'])[0]==='ok'));
  document.getElementById('grid').innerHTML=r.length?r.map(([c,n,a,w,f0,y,u])=>{const j=judge(n),f=j?j[0]:'';return `<article class="card">${fp(f)}<h3>${esc(n)}</h3><dl><dt>지원</dt><dd>${esc(a)}</dd><dt>시기</dt><dd>${esc(w)}</dd></dl><div class="why">${esc(y)}</div>${j?`<div class="why" style="flex:0;background:var(--du)">내 정보 기준: ${esc(j[1])}</div>`:''}<a href="${safe(u)}" target="_blank" rel="noopener">공식 사이트 열기 ↗</a></article>`}).join(''):'<div class="empty">조건에 맞는 항목이 없다.</div>';
- const fs=feedItems.filter(x=>x.cat===name&&(filt==='all'||x.fit==='ok')).sort((a,b)=>String(b.added).localeCompare(String(a.added)));
+ const fs=feedItems.filter(x=>{const e=parse(x.end);return !e||dday(e)>=0}).filter(x=>x.cat===name&&(filt==='all'||x.fit==='ok')).sort((a,b)=>String(b.added).localeCompare(String(a.added)));
  document.getElementById('cfeed').innerHTML=fs.length?`<h2 class="sh" style="margin-top:48px">이 분야 새 공고</h2><p class="sub">${fs.length}건</p><div class="trk">${fs.map(fcard).join('')}</div>`:'';
  const t=TIPS[h];document.getElementById('ctips').innerHTML=t?`<div class="tips"><h2>${t[0]}</h2><ul>${t[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
 };
@@ -544,7 +545,7 @@ const fn=document.getElementById('fn');
 fetch('feed.json?'+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
  feedItems=Array.isArray(j.items)?j.items.filter(x=>x&&typeof x==='object'):[];
  document.getElementById('lastRun').textContent=j.lastRun?String(j.lastRun):'아직 없음';
- fn.textContent=`매일 오전 8시 업데이트 · 총 ${feedItems.length}건`;drawHome();drawCat();
+ fn.textContent=`매일 오전 8시 업데이트 · 접수 중 ${feedItems.filter(x=>{const e=parse(x.end);return !e||dday(e)>=0}).length}건`;drawHome();drawCat();
 }).catch(()=>{fn.textContent='새 소식을 불러오지 못했다. 잠시 뒤 새로고침한다.';document.getElementById('lastRun').textContent='-'});
 }
 </script>
